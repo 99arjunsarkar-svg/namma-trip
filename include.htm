@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namma Trip - Travel More, Spend Less</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f7faf7;
+  color: #203629;
+}
+
+header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px #0001;
+}
+
+header h2 { color: #174b32; }
+header span { color: #f29b38; }
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: #263c2e;
+  font-weight: bold;
+}
+
+nav a:hover { color: #e68c2d; }
+
+.hero {
+  min-height: 500px;
+  background:
+    linear-gradient(90deg, #102c20ed, #102c2070),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  color: white;
+}
+
+.hero-content { max-width: 600px; }
+
+.hero h1 {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span { color: #f6aa52; }
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  background: #ef963d;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover { background: #d77b24; }
+
+.search {
+  background: white;
+  padding: 35px;
+  margin: -35px auto 30px;
+  position: relative;
+  width: 85%;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px #0001;
+  text-align: center;
+}
+
+.search h2 { margin-bottom: 20px; }
+
+input {
+  padding: 14px;
+  border: 1px solid #d5ded6;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus { border-color: #278052; }
+
+.search input {
+  width: 28%;
+  margin: 5px;
+}
+
+.section {
+  padding: 65px 8%;
+  text-align: center;
+}
+
+.section h2, .planner h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.section > p {
+  color: #78847b;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  background: white;
+  padding: 25px 18px;
+  border-radius: 12px;
+  border: 1px solid #e6eee7;
+  box-shadow: 0 5px 18px #00000008;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.emoji {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin: 10px 0;
+  color: #1c6944;
+}
+
+.card p {
+  color: #7c897f;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.card button {
+  background: #1d6945;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.note {
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+.food { background: #edf5ee; }
+
+#foodSearch {
+  width: 280px;
+  margin-top: 15px;
+}
+
+.filters { margin-top: 18px; }
+
+.chip {
+  padding: 9px 17px;
+  border: 1px solid #c9d8cc;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 4px;
+}
+
+.chip.active {
+  background: #1c6944;
+  color: white;
+}
+
+.planner {
+  background: #17452f;
+  color: white;
+  text-align: center;
+  padding: 65px 8%;
+}
+
+.planner p {
+  margin-bottom: 25px;
+  color: #d4e3d8;
+}
+
+.planner form {
+  max-width: 550px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.planner input { width: 100%; }
+
+#budgetResult {
+  max-width: 550px;
+  margin: 20px auto 0;
+  line-height: 1.8;
+  background: white;
+  color: #17452f;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+footer {
+  background: #102c20;
+  color: white;
+  text-align: center;
+  padding: 35px;
+  line-height: 2;
+}
+
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #153e2b;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 8px;
+  display: none;
+  z-index: 20;
+}
+
+#toast.show { display: block; }
+
+@media(max-width:800px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav { justify-content: center; }
+
+  .hero h1 { font-size: 45px; }
+
+  .cards { grid-template-columns: repeat(2,1fr); }
+
+  .search input { width: 100%; }
+}
+
+@media(max-width:480px) {
+  .cards { grid-template-columns: 1fr; }
+
+  .hero {
+    min-height: 420px;
+    padding: 45px 7%;
+  }
+
+  .hero h1 { font-size: 40px; }
+
+  .search { width: 92%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🧭 NAMMA <span>TRIP</span></h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#rides">Rides</a>
+    <a href="#food">Food</a>
+    <a href="#explore">Explore</a>
+    <a href="#planner">Trip Planner</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Travel More.<br><span>Spend Less.</span></h1>
+    <p>Book affordable rides, discover local food and explore beautiful destinations.</p>
+    <a href="#rides" class="btn">Find Your Ride</a>
+  </div>
+</section>
+
+<section class="search">
+  <h2>Where do you want to go?</h2>
+  <form id="rideSearch">
+    <input id="pickup" placeholder="Pickup location" required>
+    <input id="destination" placeholder="Destination" required>
+    <button class="btn">Search Rides</button>
+  </form>
+</section>
+
+<section class="section" id="rides">
+  <h2>Choose Your Ride</h2>
+  <p>Affordable rides for your everyday journey.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🛺</div>
+      <h3>Auto</h3>
+      <p>Quick city rides</p>
+      <h3>₹45 onwards</h3>
+      <button class="book-ride" data-ride="Auto" data-price="45">Book Auto</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🏍️</div>
+      <h3>Bike</h3>
+      <p>Affordable short rides</p>
+      <h3>₹30 onwards</h3>
+      <button class="book-ride" data-ride="Bike" data-price="30">Book Bike</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🚕</div>
+      <h3>Mini Cab</h3>
+      <p>Comfortable city travel</p>
+      <h3>₹95 onwards</h3>
+      <button class="book-ride" data-ride="Mini Cab" data-price="95">Book Cab</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">⚡</div>
+      <h3>Electric Ride</h3>
+      <p>Eco-friendly travel</p>
+      <h3>₹70 onwards</h3>
+      <button class="book-ride" data-ride="EV Ride" data-price="70">Book EV</button>
+    </div>
+  </div>
+
+  <p class="note">Demo only: no real rides are booked.</p>
+</section>
+
+<section class="section food" id="food">
+  <h2>Discover Local Food</h2>
+  <p>Enjoy delicious food at budget-friendly prices.</p>
+
+  <input id="foodSearch" placeholder="Search food...">
+
+  <div class="filters">
+    <button class="chip active" data-category="All">All</button>
+    <button class="chip" data-category="Breakfast">Breakfast</button>
+    <button class="chip" data-category="Meals">Meals</button>
+    <button class="chip" data-category="Snacks">Snacks</button>
+    <button class="chip" data-category="Drinks">Drinks</button>
+  </div>
+
+  <div class="cards">
+    <div class="card food-card" data-category="Breakfast" data-search="dosa masala dosa">
+      <div class="emoji">🥞</div>
+      <h3>Masala Dosa</h3>
+      <p>South Indian breakfast</p>
+      <h3>₹70</h3>
+    </div>
+
+    <div class="card food-card" data-category="Meals" data-search="meals rice">
+      <div class="emoji">🍛</div>
+      <h3>South Indian Meals</h3>
+      <p>Traditional lunch</p>
+      <h3>₹120</h3>
+    </div>
+
+    <div class="card food-card" data-category="Snacks" data-search="samosa">
+      <div class="emoji">🥟</div>
+      <h3>Samosa</h3>
+      <p>Evening snacks</p>
+      <h3>₹25</h3>
+    </div>
+
+    <div class="card food-card" data-category="Drinks" data-search="coffee filter coffee">
+      <div class="emoji">☕</div>
+      <h3>Filter Coffee</h3>
+      <p>Traditional coffee</p>
+      <h3>₹25</h3>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="explore">
+  <h2>Explore Karnataka</h2>
+  <p>Discover beautiful places and make unforgettable memories.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🏰</div>
+      <h3>Mysuru</h3>
+      <p>Palaces and culture</p>
+      <b>From ₹1,200</b>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌿</div>
+      <h3>Coorg</h3>
+      <p>Coffee estates and hills</p>
+      <b>From ₹2,500</b>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🏖️</div>
+      <h3>Gokarna</h3>
+      <p>Beautiful beaches</p>
+      <b>From ₹2,000</b>
+    </div>
+  </div>
+</section>
+
+<section class="planner" id="planner">
+  <h2>Plan Your Trip</h2>
+  <p>Calculate your travel budget easily.</p>
+
+  <form id="plannerForm">
+    <input id="planFrom" placeholder="Starting location" required>
+    <input id="planTo" placeholder="Destination" required>
+    <input id="budget" type="number" min="100" placeholder="Your budget in ₹" required>
+    <button class="btn">Calculate Budget</button>
+  </form>
+
+  <div id="budgetResult"></div>
+</section>
+
+<footer>
+  <h2>🧭 NAMMA TRIP</h2>
+  <p>Travel More. Spend Less. Eat Local.</p>
+  <p>© 2026 Namma Trip | Student Project</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+// Ride search
+document.getElementById("rideSearch").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const pickup = document.getElementById("pickup").value;
+  const destination = document.getElementById("destination").value;
+
+  showToast("Searching from " + pickup + " to " + destination);
+
+  document.getElementById("rides").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+// Ride selection demo
+document.querySelectorAll(".book-ride").forEach(function(button) {
+  button.addEventListener("click", function() {
+    const ride = button.dataset.ride;
+    const price = button.dataset.price;
+
+    const pickup = document.getElementById("pickup").value || "Pickup point";
+    const destination = document.getElementById("destination").value || "Destination";
+
+    alert(
+      "NAMMA TRIP - Demo Ride\n\n" +
+      "Ride: " + ride + "\n" +
+      "From: " + pickup + "\n" +
+      "To: " + destination + "\n" +
+      "Estimated fare: ₹" + price +
+      "\n\nNo real ride has been booked."
+    );
+  });
+});
+
+// Food filters and search
+let selectedCategory = "All";
+
+function filterFood() {
+  const search = document.getElementById("foodSearch").value.toLowerCase();
+
+  document.querySelectorAll(".food-card").forEach(function(card) {
+    const categoryMatch =
+      selectedCategory === "All" ||
+      card.dataset.category === selectedCategory;
+
+    const searchMatch =
+      card.dataset.search.includes(search) ||
+      card.textContent.toLowerCase().includes(search);
+
+    card.style.display = categoryMatch && searchMatch ? "" : "none";
+  });
+}
+
+document.querySelectorAll(".chip").forEach(function(chip) {
+  chip.addEventListener("click", function() {
+    document.querySelectorAll(".chip").forEach(function(item) {
+      item.classList.remove("active");
+    });
+
+    chip.classList.add("active");
+    selectedCategory = chip.dataset.category;
+    filterFood();
+  });
+});
+
+document.getElementById("foodSearch").addEventListener("input", filterFood);
+
+// Budget calculator
+document.getElementById("plannerForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const from = document.getElementById("planFrom").value;
+  const to = document.getElementById("planTo").value;
+  const budget = Number(document.getElementById("budget").value);
+
+  if (!Number.isFinite(budget) || budget < 100) {
+    showToast("Please enter a valid budget.");
+    return;
+  }
+
+  const transport = Math.round(budget * 0.45);
+  const food = Math.round(budget * 0.30);
+  const other = budget - transport - food;
+
+  document.getElementById("budgetResult").innerHTML = `
+    <h3>Your Trip Budget</h3>
+    <p><b>From:</b> ${escapeHTML(from)}</p>
+    <p><b>To:</b> ${escapeHTML(to)}</p>
+    <hr>
+    <p>🚕 Transport: ₹${transport}</p>
+    <p>🍔 Food: ₹${food}</p>
+    <p>🛍️ Other expenses: ₹${other}</p>
+    <hr>
+    <h3>Total Budget: ₹${budget}</h3>
+    <small>This is an estimated budget only.</small>
+  `;
+});
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
+</script>
+
+</body>
+</html>
